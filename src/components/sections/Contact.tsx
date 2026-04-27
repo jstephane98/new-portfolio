@@ -1,20 +1,33 @@
 import { useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Github, Linkedin, ArrowUpRight, Send, Clock } from 'lucide-react'
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
+  ArrowUpRight,
+  Send,
+  Clock,
+} from 'lucide-react'
 import SectionTitle from '../ui/SectionTitle'
 import XIcon from '../ui/icons/XIcon'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/context'
 
 export default function Contact() {
+  const { lang, t } = useLanguage()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Contact portfolio — ${name || 'Anonyme'}`)
+    const subject = encodeURIComponent(
+      `${t.contact.mailSubjectPrefix} — ${name || '—'}`,
+    )
     const body = encodeURIComponent(
-      `Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+      `${t.contact.mailBodyName}: ${name}\n${t.contact.mailBodyEmail}: ${email}\n\n${t.contact.mailBodyMessage}:\n${message}`,
     )
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
   }
@@ -23,13 +36,12 @@ export default function Contact() {
     <section id="contact" className="relative py-24 md:py-32">
       <div className="container mx-auto px-6">
         <SectionTitle
-          eyebrow="Contact"
-          title="Une plateforme à concevoir ?"
-          description="Envoie-moi un message — je réponds généralement sous 24h."
+          eyebrow={t.contact.eyebrow}
+          title={t.contact.title}
+          description={t.contact.description}
         />
 
         <div className="grid lg:grid-cols-5 gap-6 mt-12 max-w-5xl mx-auto">
-          {/* Form */}
           <motion.form
             onSubmit={onSubmit}
             initial={{ opacity: 0, y: 20 }}
@@ -40,26 +52,29 @@ export default function Contact() {
           >
             <div className="grid sm:grid-cols-2 gap-4">
               <Field
-                label="Nom"
+                label={t.contact.name}
                 id="name"
                 value={name}
                 onChange={setName}
-                placeholder="Ton nom"
+                placeholder={t.contact.namePlaceholder}
                 required
               />
               <Field
-                label="Email"
+                label={t.contact.email}
                 id="email"
                 type="email"
                 value={email}
                 onChange={setEmail}
-                placeholder="ton@email.com"
+                placeholder={t.contact.emailPlaceholder}
                 required
               />
             </div>
             <div>
-              <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5">
-                Message
+              <label
+                htmlFor="message"
+                className="block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5"
+              >
+                {t.contact.message}
               </label>
               <textarea
                 id="message"
@@ -67,7 +82,7 @@ export default function Contact() {
                 onChange={(e) => setMessage(e.target.value)}
                 rows={5}
                 required
-                placeholder="Parle-moi de ton projet…"
+                placeholder={t.contact.messagePlaceholder}
                 className="w-full px-4 py-3 rounded-xl bg-bg-base/60 border border-white/10
                   text-ink placeholder:text-ink-fade
                   focus:outline-none focus:border-brand-violet/60 focus:ring-2 focus:ring-brand-violet/20
@@ -76,15 +91,14 @@ export default function Contact() {
             </div>
             <button type="submit" className="btn-primary w-full sm:w-auto">
               <Send className="w-4 h-4" />
-              Envoyer
+              {t.contact.send}
             </button>
             <div className="flex items-center gap-2 pt-3 border-t border-white/5 text-xs text-ink-dim">
               <Clock className="w-3.5 h-3.5" />
-              <span>Réponse habituelle en moins de 24h</span>
+              <span>{t.contact.responsePromise}</span>
             </div>
           </motion.form>
 
-          {/* Info */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -102,11 +116,11 @@ export default function Contact() {
               label={profile.phone}
               href={`tel:${profile.phone.replace(/\s/g, '')}`}
             />
-            <ContactItem icon={MapPin} label={profile.location} />
+            <ContactItem icon={MapPin} label={profile.location[lang]} />
 
             <div className="rounded-2xl glass p-5 mt-4">
               <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-3">
-                Présence en ligne
+                {t.contact.onlinePresence}
               </h4>
               <div className="space-y-2">
                 <SocialRow icon={Github} label="github.com/jstephane98" href={profile.social.github} />
@@ -121,7 +135,7 @@ export default function Contact() {
                   <div className="w-2.5 h-2.5 rounded-full bg-brand-cyan" />
                   <div className="absolute inset-0 w-2.5 h-2.5 rounded-full bg-brand-cyan animate-ping" />
                 </div>
-                <span className="text-sm text-ink">Disponible pour de nouvelles opportunités</span>
+                <span className="text-sm text-ink">{t.contact.available}</span>
               </div>
             </div>
           </motion.div>
@@ -150,7 +164,10 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5">
+      <label
+        htmlFor={id}
+        className="block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5"
+      >
         {label}
       </label>
       <input
@@ -184,7 +201,9 @@ function ContactItem({
         border border-brand-violet/20 text-brand-violet-glow group-hover:bg-brand-violet/20 transition-colors">
         <Icon className="w-4 h-4" />
       </div>
-      <span className="text-ink group-hover:text-white transition-colors text-sm md:text-base">{label}</span>
+      <span className="text-ink group-hover:text-white transition-colors text-sm md:text-base">
+        {label}
+      </span>
     </div>
   )
   return href ? <a href={href}>{inner}</a> : inner

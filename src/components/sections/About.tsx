@@ -3,10 +3,10 @@ import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
 import SectionTitle from '../ui/SectionTitle'
 import SkillCluster from '../ui/SkillCluster'
-import { profile } from '../../data/profile'
 import { skillGroups } from '../../data/skills'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useLanguage } from '../../i18n/context'
 
 const TechSphere = lazy(() => import('../three/TechSphere'))
 
@@ -14,18 +14,14 @@ export default function About() {
   const isMobile = useIsMobile()
   const reducedMotion = useReducedMotion()
   const show3D = !reducedMotion && !isMobile
+  const { t } = useLanguage()
 
   return (
     <section id="about" className="relative py-24 md:py-32">
       <div className="container mx-auto px-6">
-        <SectionTitle
-          eyebrow="À propos"
-          title="Plus qu'un développeur. Un architecte de systèmes."
-          description={profile.intro}
-        />
+        <SectionTitle eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.intro} />
 
         <div className="grid lg:grid-cols-2 gap-10 items-center mt-12">
-          {/* Capabilities + skills */}
           <div className="space-y-8 order-2 lg:order-1">
             <motion.ul
               initial={{ opacity: 0 }}
@@ -34,7 +30,7 @@ export default function About() {
               transition={{ duration: 0.5 }}
               className="space-y-3"
             >
-              {profile.capabilities.map((cap, i) => (
+              {t.about.capabilities.map((cap, i) => (
                 <motion.li
                   key={cap}
                   initial={{ opacity: 0, x: -20 }}
@@ -53,13 +49,12 @@ export default function About() {
             </motion.ul>
 
             <div className="grid sm:grid-cols-2 gap-4">
-              {skillGroups.map((g, i) => (
-                <SkillCluster key={g.title} group={g} index={i} />
+              {skillGroups.slice(0, 4).map((g, i) => (
+                <SkillCluster key={g.key} group={g} index={i} />
               ))}
             </div>
           </div>
 
-          {/* 3D Tech sphere */}
           <div className="order-1 lg:order-2">
             {show3D ? (
               <Suspense
@@ -86,11 +81,11 @@ function MobileTechCloud() {
     { label: 'Angular', color: '#dd0031', size: 'md' },
     { label: 'React', color: '#61dafb', size: 'sm' },
     { label: 'PHP', color: '#777bb4', size: 'md' },
+    { label: 'Python', color: '#3776ab', size: 'sm' },
     { label: 'TypeScript', color: '#3178c6', size: 'sm' },
     { label: 'MySQL', color: '#00758f', size: 'sm' },
     { label: 'Tailwind', color: '#38bdf8', size: 'sm' },
     { label: 'Stripe', color: '#635bff', size: 'sm' },
-    { label: 'Reverb', color: '#a855f7', size: 'md' },
   ]
   const sizeClass = { lg: 'text-base px-4 py-2', md: 'text-sm px-3 py-1.5', sm: 'text-xs px-2.5 py-1' }
   return (

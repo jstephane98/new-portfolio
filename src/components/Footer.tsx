@@ -1,9 +1,11 @@
 import { Github, Linkedin, Mail } from 'lucide-react'
 import XIcon from './ui/icons/XIcon'
 import { profile } from '../data/profile'
+import { useLanguage } from '../i18n/context'
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const { t } = useLanguage()
 
   return (
     <footer className="relative border-t border-white/5 bg-bg-base/60 backdrop-blur-sm">
@@ -12,16 +14,19 @@ export default function Footer() {
           <div className="font-mono text-sm text-ink">
             <span className="text-brand-violet-glow">©</span> {year} {profile.name}
           </div>
-          <div className="text-xs text-ink-dim mt-1">
-            Conçu & développé avec React, Three.js et beaucoup de ☕.
-          </div>
+          <div className="text-xs text-ink-dim mt-1">{t.footer.built}</div>
         </div>
 
         <div className="flex items-center gap-3">
           <FooterLink href={profile.social.github} label="GitHub" Icon={Github} />
           <FooterLink href={profile.social.linkedin} label="LinkedIn" Icon={Linkedin} />
           <FooterLink href={profile.social.x} label="X" Icon={XIcon} />
-          <FooterLink href={`mailto:${profile.email}`} label="Email" Icon={Mail} external={false} />
+          <FooterLink
+            href={`mailto:${profile.email}`}
+            label="Email"
+            Icon={Mail}
+            external={false}
+          />
         </div>
       </div>
     </footer>

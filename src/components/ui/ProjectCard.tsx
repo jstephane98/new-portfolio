@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../../data/projects'
 import { useTilt } from '../../hooks/useTilt'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import { useLanguage } from '../../i18n/context'
 import { cn } from '../../lib/cn'
 
 const accentMap = {
@@ -26,12 +27,6 @@ const accentMap = {
   },
 } as const
 
-const statusLabels = {
-  shipped: 'Livré',
-  'in-progress': 'En cours',
-  maintained: 'Maintenu',
-} as const
-
 type Props = {
   project: Project
   index: number
@@ -41,6 +36,7 @@ export default function ProjectCard({ project, index }: Props) {
   const isMobile = useIsMobile()
   const { ref, tilt, onMouseMove, onMouseLeave } = useTilt(isMobile ? 0 : 10)
   const accent = accentMap[project.accent]
+  const { lang, t } = useLanguage()
 
   return (
     <motion.div
@@ -65,7 +61,6 @@ export default function ProjectCard({ project, index }: Props) {
           accent.border,
         )}
       >
-        {/* Glow on hover */}
         <div
           className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
           style={{
@@ -74,36 +69,33 @@ export default function ProjectCard({ project, index }: Props) {
           }}
         />
 
-        {/* Header */}
         <div className="relative flex items-start justify-between mb-4 gap-3">
           <div>
             <div className="flex items-center gap-3 mb-2">
               <span className="font-mono text-xs text-ink-fade">{project.id}</span>
               <span className={cn('text-xs font-mono uppercase tracking-wider', accent.text)}>
-                {project.category}
+                {project.category[lang]}
               </span>
             </div>
             <h3 className="text-xl md:text-2xl font-bold leading-tight group-hover:text-white transition-colors">
-              {project.title}
+              {project.title[lang]}
             </h3>
           </div>
           <div className="flex flex-col items-end gap-2 shrink-0">
             <span className="font-mono text-xs text-ink-dim">{project.year}</span>
             <span className={cn('chip', accent.chip)}>
               <span className="w-1.5 h-1.5 rounded-full bg-current" />
-              {statusLabels[project.status]}
+              {t.projects.status[project.status]}
             </span>
           </div>
         </div>
 
-        {/* Description */}
         <p className="relative text-ink-muted text-sm md:text-base mb-4 leading-relaxed">
-          {project.description}
+          {project.description[lang]}
         </p>
 
-        {/* Highlights */}
         <ul className="relative space-y-2 mb-5">
-          {project.highlights.slice(0, 3).map((h) => (
+          {project.highlights[lang].slice(0, 3).map((h) => (
             <li key={h} className="flex items-start gap-2 text-sm text-ink-muted">
               <ArrowUpRight className={cn('w-4 h-4 shrink-0 mt-0.5', accent.text)} />
               <span>{h}</span>
@@ -111,7 +103,6 @@ export default function ProjectCard({ project, index }: Props) {
           ))}
         </ul>
 
-        {/* Tech */}
         <div className="relative flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
           {project.tech.map((t) => (
             <span key={t} className="chip">

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useLanguage } from '../i18n/context'
 
 type Panel = {
   file: string
@@ -48,6 +49,7 @@ const panels: Panel[] = [
 const glyphs = ['{}', '=>', '<>', '$', '()', ';', '/*', '++']
 
 export default function MobileHeroFx() {
+  const { t } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -141,7 +143,7 @@ export default function MobileHeroFx() {
 
       {/* Tap hint */}
       <div className="mobile-hero-hint">
-        <span>👆</span> bouge ton doigt
+        <span>👆</span> {t.mobileHint}
       </div>
     </div>
   )

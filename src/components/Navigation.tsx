@@ -1,28 +1,34 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, FileText, Sparkles } from 'lucide-react'
 import { profile } from '../data/profile'
+import { useLanguage } from '../i18n/context'
+import LanguageToggle from './ui/LanguageToggle'
 import { cn } from '../lib/cn'
 
-const links = [
-  { id: 'home', label: 'Accueil' },
-  { id: 'about', label: 'À propos' },
-  { id: 'projects', label: 'Projets' },
-  { id: 'cv', label: 'CV' },
-  { id: 'contact', label: 'Contact' },
-]
-
 export default function Navigation() {
+  const { lang, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
 
+  const links = useMemo(
+    () => [
+      { id: 'home', label: t.nav.home },
+      { id: 'about', label: t.nav.about },
+      { id: 'projects', label: t.nav.projects },
+      { id: 'cv', label: t.nav.cv },
+      { id: 'contact', label: t.nav.contact },
+    ],
+    [t],
+  )
+
   useEffect(() => {
+    const ids = ['home', 'about', 'projects', 'cv', 'contact']
     const onScroll = () => {
       setScrolled(window.scrollY > 24)
-      const sections = links.map((l) => l.id)
       let current = 'home'
-      for (const id of sections) {
+      for (const id of ids) {
         const el = document.getElementById(id)
         if (!el) continue
         const rect = el.getBoundingClientRect()
@@ -47,9 +53,7 @@ export default function Navigation() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'bg-bg-base/70 backdrop-blur-xl border-b border-white/5'
-          : 'bg-transparent',
+        scrolled ? 'bg-bg-base/70 backdrop-blur-xl border-b border-white/5' : 'bg-transparent',
       )}
     >
       <nav className="container mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
@@ -96,20 +100,24 @@ export default function Navigation() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <div className="hidden md:block">
+            <LanguageToggle />
+          </div>
           <a
-            href={profile.resumeUrl}
+            href={profile.resumeDownloadUrl[lang]}
+            download={profile.resumeFileName[lang]}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden md:inline-flex btn-primary !py-2 !px-4 !text-sm"
           >
             <FileText className="w-4 h-4" />
-            CV
+            {t.nav.resumeBtn}
           </a>
           <button
             onClick={() => setOpen(!open)}
             className="md:hidden grid place-items-center w-10 h-10 rounded-lg
               bg-white/5 border border-white/10 text-ink hover:bg-brand-violet/10 transition-colors"
-            aria-label="Toggle menu"
+            aria-label={t.nav.menuToggle}
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -142,15 +150,17 @@ export default function Navigation() {
                   </button>
                 </li>
               ))}
-              <li className="pt-2">
+              <li className="pt-2 flex items-center justify-between gap-3">
+                <LanguageToggle />
                 <a
-                  href={profile.resumeUrl}
+                  href={profile.resumeDownloadUrl[lang]}
+                  download={profile.resumeFileName[lang]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary w-full justify-center"
+                  className="btn-primary flex-1 justify-center"
                 >
                   <FileText className="w-4 h-4" />
-                  Télécharger le CV
+                  {t.nav.resumeBtn}
                 </a>
               </li>
             </ul>

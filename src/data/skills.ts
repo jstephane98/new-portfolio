@@ -1,12 +1,14 @@
+export type SkillGroupKey = 'backend' | 'frontend' | 'data' | 'devops' | 'organization'
+
 export type SkillGroup = {
-  title: string
+  key: SkillGroupKey
   accent: 'violet' | 'cyan' | 'amber'
   skills: string[]
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Backend & Frameworks',
+    key: 'backend',
     accent: 'violet',
     skills: [
       'PHP 8+',
@@ -22,7 +24,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: 'Frontend & UI',
+    key: 'frontend',
     accent: 'cyan',
     skills: [
       'Vue.js 3',
@@ -38,7 +40,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: 'Données & Paiements',
+    key: 'data',
     accent: 'amber',
     skills: [
       'MySQL 5.7+',
@@ -55,7 +57,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: 'DevOps, Tests & Outils',
+    key: 'devops',
     accent: 'violet',
     skills: [
       'Git',
@@ -73,7 +75,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: 'Organisation',
+    key: 'organization',
     accent: 'cyan',
     skills: ['Jira', 'Confluence', 'Miro', 'Draw.io', 'ClickUp', 'Agile'],
   },

@@ -19,6 +19,7 @@ import { career } from '../../data/career'
 import { education } from '../../data/education'
 import { skillGroups } from '../../data/skills'
 import { credentials } from '../../data/credentials'
+import { useLanguage } from '../../i18n/context'
 import { cn } from '../../lib/cn'
 
 const accentMap = {
@@ -28,15 +29,16 @@ const accentMap = {
 } as const
 
 export default function Resume() {
+  const { lang, t } = useLanguage()
   const handlePrint = () => window.print()
 
   return (
     <section id="cv" className="relative py-24 md:py-32">
       <div className="container mx-auto px-6">
         <SectionTitle
-          eyebrow="Curriculum Vitae"
-          title="Mon parcours, formaté."
-          description="Une page dédiée à mon CV — résumé, expériences, formation, compétences et titres professionnels. Téléchargeable au format PDF."
+          eyebrow={t.resume.eyebrow}
+          title={t.resume.title}
+          description={t.resume.description}
         />
 
         {/* Action bar */}
@@ -48,43 +50,42 @@ export default function Resume() {
           className="flex flex-wrap items-center justify-center gap-3 mb-12"
         >
           <a
-            href={profile.resumeDownloadUrl}
-            download={profile.resumeFileName}
+            href={profile.resumeDownloadUrl[lang]}
+            download={profile.resumeFileName[lang]}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary"
           >
             <Download className="w-4 h-4" />
-            Télécharger le CV (PDF)
+            {t.resume.ctaDownload}
           </a>
           <a
-            href={profile.resumeUrl}
+            href={profile.resumeUrl[lang]}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-ghost"
           >
             <ExternalLink className="w-4 h-4" />
-            Voir en ligne
+            {t.resume.ctaView}
           </a>
           <button onClick={handlePrint} className="btn-ghost no-print">
             <Printer className="w-4 h-4" />
-            Imprimer
+            {t.resume.ctaPrint}
           </button>
         </motion.div>
 
         <div className="max-w-5xl mx-auto space-y-10 print-area">
-          {/* Profile card */}
           <ProfileCard />
 
           {/* Experience */}
-          <Block icon={Briefcase} title="Expérience professionnelle" eyebrow="01">
+          <Block icon={Briefcase} title={t.resume.blocks.experience} eyebrow="01">
             <div className="relative space-y-8 pl-6 md:pl-8">
               <div className="absolute left-2 md:left-3 top-2 bottom-2 w-px bg-gradient-to-b from-brand-violet/40 via-brand-cyan/30 to-brand-amber/30" />
               {career.map((entry, i) => {
                 const accent = accentMap[entry.accent]
                 return (
                   <motion.article
-                    key={entry.role + entry.period}
+                    key={entry.company + i}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
@@ -99,10 +100,10 @@ export default function Resume() {
                     </div>
                     <div className="rounded-2xl glass p-5 md:p-6">
                       <div className="flex flex-wrap items-baseline gap-3 mb-2">
-                        <h4 className="text-lg md:text-xl font-bold text-ink">{entry.role}</h4>
+                        <h4 className="text-lg md:text-xl font-bold text-ink">{entry.role[lang]}</h4>
                         {entry.current && (
                           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-violet/20 border border-brand-violet/40 text-brand-violet-glow">
-                            ACTUEL
+                            {t.resume.currentBadge}
                           </span>
                         )}
                       </div>
@@ -115,13 +116,13 @@ export default function Resume() {
                           </>
                         )}
                         <span className="text-ink-fade">·</span>
-                        <span className="text-ink-muted">{entry.type}</span>
+                        <span className="text-ink-muted">{t.types[entry.type]}</span>
                         <span className="ml-auto font-mono text-xs text-ink-dim">
-                          {entry.period}
+                          {entry.period[lang]}
                         </span>
                       </div>
                       <ul className="space-y-1.5 text-sm text-ink-muted">
-                        {entry.bullets.map((b) => (
+                        {entry.bullets[lang].map((b) => (
                           <li key={b} className="flex gap-2">
                             <span className={cn('mt-1.5 w-1 h-1 rounded-full shrink-0', accent.dot)} />
                             <span>{b}</span>
@@ -129,9 +130,9 @@ export default function Resume() {
                         ))}
                       </ul>
                       <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/5">
-                        {entry.tech.map((t) => (
-                          <span key={t} className="chip">
-                            {t}
+                        {entry.tech.map((tech) => (
+                          <span key={tech} className="chip">
+                            {tech}
                           </span>
                         ))}
                       </div>
@@ -143,13 +144,13 @@ export default function Resume() {
           </Block>
 
           {/* Education */}
-          <Block icon={GraduationCap} title="Formation" eyebrow="02">
+          <Block icon={GraduationCap} title={t.resume.blocks.education} eyebrow="02">
             <div className="grid md:grid-cols-2 gap-4">
               {education.map((e, i) => {
                 const accent = accentMap[e.accent]
                 return (
                   <motion.article
-                    key={e.degree}
+                    key={e.school + i}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -157,20 +158,26 @@ export default function Resume() {
                     className={cn('rounded-2xl glass p-5 md:p-6', accent.border)}
                   >
                     <div className="flex items-start gap-3 mb-3">
-                      <div className={cn('grid place-items-center w-9 h-9 rounded-lg shrink-0', `${accent.dot}`, 'bg-opacity-20')}>
+                      <div
+                        className={cn(
+                          'grid place-items-center w-9 h-9 rounded-lg shrink-0',
+                          accent.dot,
+                          'bg-opacity-20',
+                        )}
+                      >
                         <GraduationCap className="w-4 h-4 text-bg-base" />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-bold text-ink leading-tight">{e.degree}</h4>
+                        <h4 className="font-bold text-ink leading-tight">{e.degree[lang]}</h4>
                         {e.field && (
-                          <span className={cn('text-xs font-mono', accent.text)}>{e.field}</span>
+                          <span className={cn('text-xs font-mono', accent.text)}>{e.field[lang]}</span>
                         )}
                       </div>
                     </div>
                     <div className="text-sm text-ink-muted">{e.school}</div>
                     <div className="flex items-center justify-between mt-2 text-xs text-ink-dim font-mono">
                       <span>{e.location}</span>
-                      <span>{e.period}</span>
+                      <span>{e.period[lang]}</span>
                     </div>
                   </motion.article>
                 )
@@ -179,20 +186,20 @@ export default function Resume() {
           </Block>
 
           {/* Skills */}
-          <Block icon={Wrench} title="Compétences" eyebrow="03">
+          <Block icon={Wrench} title={t.resume.blocks.skills} eyebrow="03">
             <div className="grid sm:grid-cols-2 gap-4">
               {skillGroups.map((g, i) => (
-                <SkillCluster key={g.title} group={g} index={i} />
+                <SkillCluster key={g.key} group={g} index={i} />
               ))}
             </div>
           </Block>
 
           {/* Credentials */}
-          <Block icon={Award} title="Titres professionnels" eyebrow="04">
+          <Block icon={Award} title={t.resume.blocks.credentials} eyebrow="04">
             <ul className="grid md:grid-cols-2 gap-3">
               {credentials.map((c, i) => (
                 <motion.li
-                  key={c}
+                  key={c.en}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
@@ -202,7 +209,7 @@ export default function Resume() {
                   <span className="mt-0.5 grid place-items-center w-5 h-5 rounded-full bg-brand-violet/20 border border-brand-violet/40 shrink-0">
                     <Check className="w-3 h-3 text-brand-violet-glow" />
                   </span>
-                  <span className="text-sm text-ink-muted">{c}</span>
+                  <span className="text-sm text-ink-muted">{c[lang]}</span>
                 </motion.li>
               ))}
             </ul>
@@ -216,18 +223,16 @@ export default function Resume() {
             transition={{ duration: 0.5 }}
             className="rounded-2xl glass p-6 md:p-8 text-center no-print"
           >
-            <p className="text-ink-muted mb-4">
-              Besoin de la version PDF complète ?
-            </p>
+            <p className="text-ink-muted mb-4">{t.resume.bottomTitle}</p>
             <a
-              href={profile.resumeDownloadUrl}
-              download={profile.resumeFileName}
+              href={profile.resumeDownloadUrl[lang]}
+              download={profile.resumeFileName[lang]}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
             >
               <Download className="w-4 h-4" />
-              Télécharger {profile.resumeFileName}
+              {t.resume.bottomDownload} {profile.resumeFileName[lang]}
             </a>
           </motion.div>
         </div>
@@ -237,6 +242,8 @@ export default function Resume() {
 }
 
 function ProfileCard() {
+  const { lang, t } = useLanguage()
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -252,15 +259,13 @@ function ProfileCard() {
         <div className="md:col-span-2 space-y-3">
           <div>
             <div className="text-xs font-mono uppercase tracking-widest text-brand-violet-glow mb-1">
-              Profil
+              {t.resume.profile}
             </div>
-            <h3 className="text-2xl md:text-3xl font-bold leading-tight">
-              {profile.fullName}
-            </h3>
-            <div className="text-ink-muted">{profile.role}</div>
+            <h3 className="text-2xl md:text-3xl font-bold leading-tight">{profile.fullName}</h3>
+            <div className="text-ink-muted">{t.hero.role}</div>
           </div>
           <p className="text-sm md:text-base text-ink-muted leading-relaxed">
-            {profile.cvSummary}
+            {profile.cvSummary[lang]}
           </p>
         </div>
 
@@ -271,7 +276,7 @@ function ProfileCard() {
             label={profile.phone}
             href={`tel:${profile.phone.replace(/\s/g, '')}`}
           />
-          <ContactRow icon={MapPin} label={profile.location} />
+          <ContactRow icon={MapPin} label={profile.location[lang]} />
         </div>
       </div>
     </motion.div>
