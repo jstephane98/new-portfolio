@@ -100,6 +100,10 @@ export default function Navigation() {
         </ul>
 
         <div className="flex items-center gap-2">
+          {/* Always-visible language toggle (compact on mobile, full on desktop) */}
+          <div className="md:hidden">
+            <LanguageToggle compact />
+          </div>
           <div className="hidden md:block">
             <LanguageToggle />
           </div>
@@ -150,14 +154,13 @@ export default function Navigation() {
                   </button>
                 </li>
               ))}
-              <li className="pt-2 flex items-center justify-between gap-3">
-                <LanguageToggle />
+              <li className="pt-2">
                 <a
                   href={profile.resumeDownloadUrl[lang]}
                   download={profile.resumeFileName[lang]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary flex-1 justify-center"
+                  className="btn-primary w-full justify-center"
                 >
                   <FileText className="w-4 h-4" />
                   {t.nav.resumeBtn}

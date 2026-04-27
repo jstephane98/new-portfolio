@@ -17,7 +17,7 @@ export default function LanguageToggle({ compact = false }: { compact?: boolean 
       aria-label={t.nav.langSwitch}
       className={cn(
         'relative inline-flex items-center rounded-full glass border border-white/10',
-        compact ? 'p-0.5' : 'p-1',
+        'p-1',
       )}
     >
       {langs.map((l) => {
@@ -28,15 +28,15 @@ export default function LanguageToggle({ compact = false }: { compact?: boolean 
             onClick={() => setLang(l.code)}
             aria-pressed={active}
             className={cn(
-              'relative px-2.5 rounded-full font-mono uppercase tracking-wider transition-colors',
-              compact ? 'py-0.5 text-[10px]' : 'py-1 text-xs',
-              active ? 'text-white' : 'text-ink-muted hover:text-ink',
+              'relative rounded-full font-mono font-bold uppercase tracking-wider transition-colors',
+              compact ? 'px-2.5 py-1 text-[11px] min-w-[34px]' : 'px-3 py-1 text-xs',
+              active ? 'text-bg-base' : 'text-ink-dim hover:text-ink',
             )}
           >
             {active && (
               <motion.span
                 layoutId="langActive"
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-violet/40 to-brand-cyan/40 border border-brand-violet/40"
+                className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-violet to-brand-cyan shadow-[0_0_14px_-2px_rgba(168,85,247,0.7)]"
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
               />
             )}
