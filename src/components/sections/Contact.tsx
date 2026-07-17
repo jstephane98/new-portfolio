@@ -1,15 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Github,
-  Linkedin,
-  ArrowUpRight,
-  Send,
-  Clock,
-} from 'lucide-react'
+import { Mail, Phone, MapPin, Github, Linkedin, ArrowUpRight } from 'lucide-react'
 import SectionTitle from '../ui/SectionTitle'
 import XIcon from '../ui/icons/XIcon'
 import { profile } from '../../data/profile'
@@ -23,9 +14,7 @@ export default function Contact() {
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const subject = encodeURIComponent(
-      `${t.contact.mailSubjectPrefix} — ${name || '—'}`,
-    )
+    const subject = encodeURIComponent(`${t.contact.mailSubjectPrefix}: ${name}`)
     const body = encodeURIComponent(
       `${t.contact.mailBodyName}: ${name}\n${t.contact.mailBodyEmail}: ${email}\n\n${t.contact.mailBodyMessage}:\n${message}`,
     )
@@ -35,20 +24,16 @@ export default function Contact() {
   return (
     <section id="contact" className="relative py-24 md:py-32">
       <div className="container mx-auto px-6">
-        <SectionTitle
-          eyebrow={t.contact.eyebrow}
-          title={t.contact.title}
-          description={t.contact.description}
-        />
+        <SectionTitle title={t.contact.title} description={t.contact.description} />
 
-        <div className="grid lg:grid-cols-5 gap-6 mt-12 max-w-5xl mx-auto">
+        <div className="grid lg:grid-cols-5 gap-6">
           <motion.form
             onSubmit={onSubmit}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-3 rounded-2xl glass p-6 md:p-8 space-y-4"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-3 panel p-6 md:p-8 space-y-4"
           >
             <div className="grid sm:grid-cols-2 gap-4">
               <Field
@@ -70,10 +55,7 @@ export default function Contact() {
               />
             </div>
             <div>
-              <label
-                htmlFor="message"
-                className="block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5"
-              >
+              <label htmlFor="message" className="field-label">
                 {t.contact.message}
               </label>
               <textarea
@@ -83,34 +65,25 @@ export default function Contact() {
                 rows={5}
                 required
                 placeholder={t.contact.messagePlaceholder}
-                className="w-full px-4 py-3 rounded-xl bg-bg-base/60 border border-white/10
-                  text-ink placeholder:text-ink-fade
-                  focus:outline-none focus:border-brand-violet/60 focus:ring-2 focus:ring-brand-violet/20
-                  transition-colors resize-none font-sans"
+                className="field resize-none"
               />
             </div>
-            <button type="submit" className="btn-primary w-full sm:w-auto">
-              <Send className="w-4 h-4" />
-              {t.contact.send}
-            </button>
-            <div className="flex items-center gap-2 pt-3 border-t border-white/5 text-xs text-ink-dim">
-              <Clock className="w-3.5 h-3.5" />
-              <span>{t.contact.responsePromise}</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button type="submit" className="btn-primary">
+                {t.contact.send}
+              </button>
+              <span className="text-xs text-ink-dim">{t.contact.responsePromise}</span>
             </div>
           </motion.form>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-2 space-y-3"
           >
-            <ContactItem
-              icon={Mail}
-              label={profile.email}
-              href={`mailto:${profile.email}`}
-            />
+            <ContactItem icon={Mail} label={profile.email} href={`mailto:${profile.email}`} />
             <ContactItem
               icon={Phone}
               label={profile.phone}
@@ -118,25 +91,23 @@ export default function Contact() {
             />
             <ContactItem icon={MapPin} label={profile.location[lang]} />
 
-            <div className="rounded-2xl glass p-5 mt-4">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-3">
-                {t.contact.onlinePresence}
-              </h4>
-              <div className="space-y-2">
+            <div className="panel p-5">
+              <h3 className="text-sm font-medium text-ink mb-3">{t.contact.onlinePresence}</h3>
+              <div className="space-y-1">
                 <SocialRow icon={Github} label="github.com/jstephane98" href={profile.social.github} />
-                <SocialRow icon={Linkedin} label="linkedin.com/in/joel-kamo" href={profile.social.linkedin} />
+                <SocialRow
+                  icon={Linkedin}
+                  label="linkedin.com/in/joel-kamo"
+                  href={profile.social.linkedin}
+                />
                 <SocialRow icon={XIcon} label="x.com/StphaneJoel2" href={profile.social.x} />
               </div>
             </div>
 
-            <div className="rounded-2xl glass p-5">
-              <div className="flex items-center gap-3">
-                <div className="relative">
-                  <div className="w-2.5 h-2.5 rounded-full bg-brand-cyan" />
-                  <div className="absolute inset-0 w-2.5 h-2.5 rounded-full bg-brand-cyan animate-ping" />
-                </div>
-                <span className="text-sm text-ink">{t.contact.available}</span>
-              </div>
+            {/* The one dot on the page: real availability state, not decoration. */}
+            <div className="panel p-5 flex items-center gap-3">
+              <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
+              <span className="text-sm text-ink">{t.contact.available}</span>
             </div>
           </motion.div>
         </div>
@@ -164,10 +135,7 @@ function Field({
 }) {
   return (
     <div>
-      <label
-        htmlFor={id}
-        className="block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5"
-      >
+      <label htmlFor={id} className="field-label">
         {label}
       </label>
       <input
@@ -177,10 +145,7 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required={required}
-        className="w-full px-4 py-3 rounded-xl bg-bg-base/60 border border-white/10
-          text-ink placeholder:text-ink-fade
-          focus:outline-none focus:border-brand-violet/60 focus:ring-2 focus:ring-brand-violet/20
-          transition-colors font-sans"
+        className="field"
       />
     </div>
   )
@@ -195,18 +160,21 @@ function ContactItem({
   label: string
   href?: string
 }) {
-  const inner = (
-    <div className="flex items-center gap-3 rounded-2xl glass p-4 group">
-      <div className="grid place-items-center w-9 h-9 rounded-lg bg-brand-violet/10
-        border border-brand-violet/20 text-brand-violet-glow group-hover:bg-brand-violet/20 transition-colors">
-        <Icon className="w-4 h-4" />
-      </div>
-      <span className="text-ink group-hover:text-white transition-colors text-sm md:text-base">
+  const content = (
+    <>
+      <Icon className="w-4 h-4 text-accent shrink-0" />
+      <span className="text-sm text-ink-muted group-hover:text-ink transition-colors break-all">
         {label}
       </span>
-    </div>
+    </>
   )
-  return href ? <a href={href}>{inner}</a> : inner
+  return href ? (
+    <a href={href} className="flex items-center gap-3 panel panel-hover p-4 group">
+      {content}
+    </a>
+  ) : (
+    <div className="flex items-center gap-3 panel p-4 group">{content}</div>
+  )
 }
 
 function SocialRow({
@@ -223,11 +191,11 @@ function SocialRow({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
+      className="group flex items-center gap-3 px-2 py-2 -mx-2 rounded-lg hover:bg-white/[0.04] transition-colors"
     >
-      <Icon className="w-4 h-4 text-ink-muted group-hover:text-brand-violet-glow transition-colors" />
+      <Icon className="w-4 h-4 text-ink-dim group-hover:text-accent transition-colors shrink-0" />
       <span className="text-sm text-ink-muted group-hover:text-ink transition-colors">{label}</span>
-      <ArrowUpRight className="w-3.5 h-3.5 text-ink-fade group-hover:text-brand-violet-glow ml-auto transition-colors" />
+      <ArrowUpRight className="w-3.5 h-3.5 text-ink-fade group-hover:text-accent ml-auto transition-colors shrink-0" />
     </a>
   )
 }

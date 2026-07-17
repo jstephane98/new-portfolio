@@ -6,7 +6,6 @@ export type CareerEntry = {
   location?: string
   period: Translatable
   type: 'freelance' | 'fulltime' | 'internship'
-  accent: 'violet' | 'cyan' | 'amber'
   bullets: Translatable<string[]>
   tech: string[]
   current?: boolean
@@ -16,9 +15,8 @@ export const career: CareerEntry[] = [
   {
     role: { en: 'Web Developer', fr: 'Développeur web' },
     company: 'Freelance',
-    period: { en: 'Jan 2025 — Present', fr: "Jan 2025 — Aujourd'hui" },
+    period: { en: 'Jan 2025 - Present', fr: "Jan 2025 - Aujourd'hui" },
     type: 'freelance',
-    accent: 'violet',
     current: true,
     bullets: {
       en: [
@@ -37,9 +35,8 @@ export const career: CareerEntry[] = [
   {
     role: { en: 'Web Developer', fr: 'Développeur web' },
     company: 'Laahtech',
-    period: { en: 'Feb 2024 — Jan 2025', fr: 'Févr 2024 — Jan 2025' },
+    period: { en: 'Feb 2024 - Jan 2025', fr: 'Févr 2024 - Jan 2025' },
     type: 'fulltime',
-    accent: 'cyan',
     bullets: {
       en: [
         'Maintaining existing Moodle and Totara plugins (PHP)',
@@ -58,9 +55,8 @@ export const career: CareerEntry[] = [
     role: { en: 'Web Developer', fr: 'Développeur web' },
     company: 'Kiroogames',
     location: 'Yaoundé',
-    period: { en: 'Nov 2019 — Feb 2024', fr: 'Nov 2019 — Févr 2024' },
+    period: { en: 'Nov 2019 - Feb 2024', fr: 'Nov 2019 - Févr 2024' },
     type: 'fulltime',
-    accent: 'amber',
     bullets: {
       en: [
         'Backend development with Laravel (business logic, APIs)',
@@ -81,9 +77,8 @@ export const career: CareerEntry[] = [
     role: { en: 'Academic Internship', fr: 'Stage académique' },
     company: 'Expert3Dev',
     location: 'Yaoundé',
-    period: { en: 'Jan 2019 — Aug 2019', fr: 'Janv 2019 — Août 2019' },
+    period: { en: 'Jan 2019 - Aug 2019', fr: 'Janv 2019 - Août 2019' },
     type: 'internship',
-    accent: 'violet',
     bullets: {
       en: [
         'Web content integration',

@@ -16,7 +16,7 @@ export const profile = {
   email: 'kamostephane@gmail.com',
   phone: '+237 656 55 28 58',
 
-  // CV PDF (Google Drive) — separate files per language.
+  // CV PDF (Google Drive), separate files per language.
   // EN: 1AlvmuTYyK4y2JWRNLHbAufCUU8MEZQqE
   // FR: 1ioPeOXOCI7RTsMOd7Grd5e59pc0JOpTw
   resumeUrl: {

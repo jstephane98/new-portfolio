@@ -1,9 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import { Check } from 'lucide-react'
 import SectionTitle from '../ui/SectionTitle'
 import SkillCluster from '../ui/SkillCluster'
-import { skillGroups } from '../../data/skills'
+import { skillGroups, techOrbit } from '../../data/skills'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useLanguage } from '../../i18n/context'
@@ -19,34 +18,25 @@ export default function About() {
   return (
     <section id="about" className="relative py-24 md:py-32">
       <div className="container mx-auto px-6">
-        <SectionTitle eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.intro} />
+        <SectionTitle title={t.about.title} description={t.about.intro} />
 
-        <div className="grid lg:grid-cols-2 gap-10 items-center mt-12">
-          <div className="space-y-8 order-2 lg:order-1">
-            <motion.ul
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="space-y-3"
-            >
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="lg:col-span-7 space-y-8">
+            <ul className="space-y-0">
               {t.about.capabilities.map((cap, i) => (
                 <motion.li
                   key={cap}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="flex items-start gap-3 text-ink-muted"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.4, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex items-baseline gap-4 py-2.5"
                 >
-                  <span className="mt-1 grid place-items-center w-5 h-5 rounded-full
-                    bg-brand-violet/20 border border-brand-violet/40">
-                    <Check className="w-3 h-3 text-brand-violet-glow" />
-                  </span>
-                  <span>{cap}</span>
+                  <span className="font-mono text-xs text-accent shrink-0">{'//'}</span>
+                  <span className="text-ink-muted">{cap}</span>
                 </motion.li>
               ))}
-            </motion.ul>
+            </ul>
 
             <div className="grid sm:grid-cols-2 gap-4">
               {skillGroups.slice(0, 4).map((g, i) => (
@@ -55,17 +45,15 @@ export default function About() {
             </div>
           </div>
 
-          <div className="order-1 lg:order-2">
+          <div className="lg:col-span-5">
             {show3D ? (
               <Suspense
-                fallback={
-                  <div className="aspect-square max-w-[420px] mx-auto rounded-full bg-grid-fade animate-pulse" />
-                }
+                fallback={<div className="aspect-square max-w-[420px] mx-auto rounded-xl bg-bg-surface" />}
               >
                 <TechSphere />
               </Suspense>
             ) : (
-              <MobileTechCloud />
+              <TechCloudFallback />
             )}
           </div>
         </div>
@@ -74,39 +62,21 @@ export default function About() {
   )
 }
 
-function MobileTechCloud() {
-  const items = [
-    { label: 'Laravel', color: '#ff2d20', size: 'lg' },
-    { label: 'Vue', color: '#42b883', size: 'md' },
-    { label: 'Angular', color: '#dd0031', size: 'md' },
-    { label: 'React', color: '#61dafb', size: 'sm' },
-    { label: 'PHP', color: '#777bb4', size: 'md' },
-    { label: 'Python', color: '#3776ab', size: 'sm' },
-    { label: 'TypeScript', color: '#3178c6', size: 'sm' },
-    { label: 'MySQL', color: '#00758f', size: 'sm' },
-    { label: 'Tailwind', color: '#38bdf8', size: 'sm' },
-    { label: 'Stripe', color: '#635bff', size: 'sm' },
-  ]
-  const sizeClass = { lg: 'text-base px-4 py-2', md: 'text-sm px-3 py-1.5', sm: 'text-xs px-2.5 py-1' }
+// Static stand-in for the WebGL sphere on mobile and under reduced motion.
+function TechCloudFallback() {
   return (
-    <div className="relative w-full aspect-square max-w-[360px] mx-auto rounded-full bg-grid-fade
-      flex items-center justify-center p-8">
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {items.map((it, i) => (
+    <div className="panel p-6 max-w-[420px] mx-auto">
+      <div className="flex flex-wrap gap-1.5">
+        {techOrbit.map((tech, i) => (
           <motion.span
-            key={it.label}
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            key={tech.label}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: i * 0.04 }}
-            className={`font-mono font-medium rounded-full border bg-bg-surface/80 backdrop-blur ${sizeClass[it.size as 'lg' | 'md' | 'sm']}`}
-            style={{
-              color: it.color,
-              borderColor: `${it.color}55`,
-              boxShadow: `0 0 12px ${it.color}22`,
-            }}
+            transition={{ duration: 0.3, delay: Math.min(i * 0.03, 0.3) }}
+            className="chip"
           >
-            {it.label}
+            {tech.label}
           </motion.span>
         ))}
       </div>

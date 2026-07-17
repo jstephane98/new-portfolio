@@ -15,10 +15,7 @@ export default function LanguageToggle({ compact = false }: { compact?: boolean 
     <div
       role="group"
       aria-label={t.nav.langSwitch}
-      className={cn(
-        'relative inline-flex items-center rounded-full glass border border-white/10',
-        'p-1',
-      )}
+      className="relative inline-flex items-center rounded-lg border border-white/15 p-0.5"
     >
       {langs.map((l) => {
         const active = lang === l.code
@@ -28,15 +25,15 @@ export default function LanguageToggle({ compact = false }: { compact?: boolean 
             onClick={() => setLang(l.code)}
             aria-pressed={active}
             className={cn(
-              'relative rounded-full font-mono font-bold uppercase tracking-wider transition-colors',
-              compact ? 'px-2.5 py-1 text-[11px] min-w-[34px]' : 'px-3 py-1 text-xs',
+              'relative rounded-[6px] font-mono font-medium transition-colors',
+              compact ? 'px-2 py-1 text-[11px] min-w-[32px]' : 'px-2.5 py-1 text-xs',
               active ? 'text-bg-base' : 'text-ink-dim hover:text-ink',
             )}
           >
             {active && (
               <motion.span
                 layoutId="langActive"
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-violet to-brand-cyan shadow-[0_0_14px_-2px_rgba(168,85,247,0.7)]"
+                className="absolute inset-0 rounded-[6px] bg-accent"
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
               />
             )}

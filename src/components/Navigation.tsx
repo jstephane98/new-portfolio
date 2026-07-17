@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, FileText, Sparkles } from 'lucide-react'
-import { profile } from '../data/profile'
+import { Menu, X } from 'lucide-react'
 import { useLanguage } from '../i18n/context'
 import LanguageToggle from './ui/LanguageToggle'
 import { cn } from '../lib/cn'
 
+const SECTION_IDS = ['home', 'about', 'projects', 'cv', 'contact']
+
 export default function Navigation() {
-  const { lang, t } = useLanguage()
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
@@ -23,25 +24,53 @@ export default function Navigation() {
     [t],
   )
 
+  // Active section + scrolled state via IntersectionObserver: no scroll listener,
+  // so nothing runs on the scroll frame.
   useEffect(() => {
-    const ids = ['home', 'about', 'projects', 'cv', 'contact']
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24)
-      let current = 'home'
-      for (const id of ids) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        const rect = el.getBoundingClientRect()
-        if (rect.top <= 120 && rect.bottom >= 120) {
-          current = id
-          break
-        }
-      }
-      setActive(current)
+    // A callback only reports sections whose intersection CHANGED, so the winner has
+    // to be picked against a running tally of every section rather than that batch.
+    const ratios = new Map<string, number>()
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          ratios.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0)
+        })
+        let best: string | null = null
+        let bestRatio = 0
+        SECTION_IDS.forEach((id) => {
+          const r = ratios.get(id) ?? 0
+          if (r > bestRatio) {
+            bestRatio = r
+            best = id
+          }
+        })
+        if (best) setActive(best)
+      },
+      // Thin band just under the nav: whichever section owns the top of the screen wins.
+      { rootMargin: '-80px 0px -75% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] },
+    )
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+
+    // A 1px sentinel at the top tells us when the page has left its scroll origin.
+    const sentinel = document.createElement('div')
+    sentinel.style.cssText = 'position:absolute;top:0;height:24px;width:1px;pointer-events:none;'
+    document.body.prepend(sentinel)
+    const topObserver = new IntersectionObserver(
+      ([entry]) => setScrolled(!entry.isIntersecting),
+      { threshold: 0 },
+    )
+    topObserver.observe(sentinel)
+
+    return () => {
+      observer.disconnect()
+      topObserver.disconnect()
+      sentinel.remove()
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   const goTo = (id: string) => {
@@ -52,44 +81,36 @@ export default function Navigation() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        scrolled ? 'bg-bg-base/70 backdrop-blur-xl border-b border-white/5' : 'bg-transparent',
+        'fixed top-0 left-0 right-0 z-50 transition-colors duration-200',
+        scrolled ? 'bg-bg-base/80 backdrop-blur-md border-b border-white/[0.07]' : 'bg-transparent',
       )}
     >
-      <nav className="container mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+      <nav className="container mx-auto px-6 h-16 md:h-[72px] flex items-center justify-between gap-4">
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault()
             goTo('home')
           }}
-          className="flex items-center gap-2 group"
+          className="font-mono text-sm font-medium text-ink shrink-0"
         >
-          <span className="grid place-items-center w-9 h-9 rounded-xl
-            bg-gradient-to-br from-brand-violet to-brand-cyan shadow-glow-violet
-            group-hover:shadow-glow-cyan transition-shadow">
-            <Sparkles className="w-4 h-4 text-bg-base" />
-          </span>
-          <span className="font-mono font-semibold text-ink hidden sm:block">
-            joel<span className="text-brand-violet-glow">.</span>kamo
-          </span>
+          joel<span className="text-accent">.</span>kamo
         </a>
 
-        {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-1 rounded-full glass px-2 py-1">
+        <ul className="hidden md:flex items-center gap-1">
           {links.map((l) => (
             <li key={l.id}>
               <button
                 onClick={() => goTo(l.id)}
                 className={cn(
-                  'relative px-3 py-1.5 text-sm rounded-full transition-colors',
-                  active === l.id ? 'text-white' : 'text-ink-muted hover:text-ink',
+                  'relative px-3 py-1.5 text-sm rounded-lg transition-colors',
+                  active === l.id ? 'text-ink' : 'text-ink-muted hover:text-ink',
                 )}
               >
                 {active === l.id && (
                   <motion.span
                     layoutId="navActive"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-violet/30 to-brand-cyan/30 border border-brand-violet/30"
+                    className="absolute inset-0 rounded-lg bg-white/[0.06]"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -99,44 +120,33 @@ export default function Navigation() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          {/* Always-visible language toggle (compact on mobile, full on desktop) */}
+        <div className="flex items-center gap-2 shrink-0">
           <div className="md:hidden">
             <LanguageToggle compact />
           </div>
           <div className="hidden md:block">
             <LanguageToggle />
           </div>
-          <a
-            href={profile.resumeDownloadUrl[lang]}
-            download={profile.resumeFileName[lang]}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex btn-primary !py-2 !px-4 !text-sm"
-          >
-            <FileText className="w-4 h-4" />
-            {t.nav.resumeBtn}
-          </a>
           <button
             onClick={() => setOpen(!open)}
             className="md:hidden grid place-items-center w-10 h-10 rounded-lg
-              bg-white/5 border border-white/10 text-ink hover:bg-brand-violet/10 transition-colors"
+              border border-white/15 text-ink hover:bg-bg-elevated transition-colors"
             aria-label={t.nav.menuToggle}
+            aria-expanded={open}
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-bg-base/95 backdrop-blur-xl border-b border-white/5"
+            className="md:hidden bg-bg-base/95 backdrop-blur-md border-b border-white/[0.07]"
           >
             <ul className="container mx-auto px-6 py-4 space-y-1">
               {links.map((l) => (
@@ -144,28 +154,16 @@ export default function Navigation() {
                   <button
                     onClick={() => goTo(l.id)}
                     className={cn(
-                      'block w-full text-left px-4 py-3 rounded-lg text-base transition-colors',
+                      'block w-full text-left px-3 py-3 rounded-lg text-base transition-colors',
                       active === l.id
-                        ? 'bg-brand-violet/15 text-white border border-brand-violet/30'
-                        : 'text-ink-muted hover:text-ink hover:bg-white/5',
+                        ? 'bg-white/[0.06] text-ink'
+                        : 'text-ink-muted hover:text-ink hover:bg-white/[0.04]',
                     )}
                   >
                     {l.label}
                   </button>
                 </li>
               ))}
-              <li className="pt-2">
-                <a
-                  href={profile.resumeDownloadUrl[lang]}
-                  download={profile.resumeFileName[lang]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary w-full justify-center"
-                >
-                  <FileText className="w-4 h-4" />
-                  {t.nav.resumeBtn}
-                </a>
-              </li>
             </ul>
           </motion.div>
         )}

@@ -9,7 +9,6 @@ export type Project = {
   description: Translatable
   highlights: Translatable<string[]>
   tech: string[]
-  accent: 'violet' | 'cyan' | 'amber'
 }
 
 export const projects: Project[] = [
@@ -19,7 +18,7 @@ export const projects: Project[] = [
       en: 'Booking SaaS platform',
       fr: 'Plateforme SaaS de réservation',
     },
-    category: { en: 'SaaS · Platform', fr: 'SaaS · Plateforme' },
+    category: { en: 'SaaS platform', fr: 'Plateforme SaaS' },
     year: '2025',
     status: 'in-progress',
     description: {
@@ -41,7 +40,6 @@ export const projects: Project[] = [
       ],
     },
     tech: ['Laravel', 'Vue.js', 'MySQL', 'Reverb', 'Stripe'],
-    accent: 'violet',
   },
   {
     id: '02',
@@ -53,8 +51,8 @@ export const projects: Project[] = [
     year: '2024',
     status: 'shipped',
     description: {
-      en: 'Vivastreet-like classifieds platform — autonomous publishing, user management, complex multi-category business logic.',
-      fr: "Plateforme d'annonces type Vivastreet — publication autonome, gestion utilisateurs, logique métier multi-catégories.",
+      en: 'Vivastreet-like classifieds platform with autonomous publishing, user management and complex multi-category business logic.',
+      fr: "Plateforme d'annonces type Vivastreet, avec publication autonome, gestion des utilisateurs et logique métier multi-catégories.",
     },
     highlights: {
       en: [
@@ -71,7 +69,6 @@ export const projects: Project[] = [
       ],
     },
     tech: ['Laravel', 'Vue.js', 'MySQL', 'Tailwind'],
-    accent: 'cyan',
   },
   {
     id: '03',
@@ -79,12 +76,12 @@ export const projects: Project[] = [
       en: 'Gaming item-betting platform',
       fr: "Système de paris d'objets gaming",
     },
-    category: { en: 'Gaming · Backend', fr: 'Gaming · Backend' },
+    category: { en: 'Gaming backend', fr: 'Backend gaming' },
     year: '2024',
     status: 'shipped',
     description: {
-      en: 'Item-betting platform for Roblox PS99 — Laravel backend, Vue.js frontend, granular transaction & game logic.',
-      fr: "Plateforme de paris d'objets pour Roblox PS99 — backend Laravel, frontend Vue.js, gestion fine des transactions et logique de jeu.",
+      en: 'Item-betting platform for Roblox PS99. Laravel backend, Vue.js frontend, granular transaction and game logic.',
+      fr: "Plateforme de paris d'objets pour Roblox PS99. Backend Laravel, frontend Vue.js, gestion fine des transactions et logique de jeu.",
     },
     highlights: {
       en: [
@@ -101,7 +98,6 @@ export const projects: Project[] = [
       ],
     },
     tech: ['Laravel', 'Vue.js', 'MySQL'],
-    accent: 'amber',
   },
   {
     id: '04',
@@ -109,7 +105,7 @@ export const projects: Project[] = [
       en: 'Multi-gateway payment hub',
       fr: 'Hub paiements multi-aggrégateurs',
     },
-    category: { en: 'Backend · Fintech', fr: 'Backend · Fintech' },
+    category: { en: 'Fintech backend', fr: 'Backend fintech' },
     year: '2023',
     status: 'maintained',
     description: {
@@ -131,7 +127,6 @@ export const projects: Project[] = [
       ],
     },
     tech: ['Laravel', 'PHP', 'Stripe', 'PayPal', 'Mobile Money'],
-    accent: 'violet',
   },
   {
     id: '05',
@@ -139,12 +134,12 @@ export const projects: Project[] = [
       en: 'Real-time notifications',
       fr: 'Notifications temps réel',
     },
-    category: { en: 'Real-time · WebSockets', fr: 'Real-time · WebSockets' },
+    category: { en: 'Real-time', fr: 'Temps réel' },
     year: '2024',
     status: 'shipped',
     description: {
-      en: 'Live notifications system using Laravel Reverb on the backend and Angular on the frontend — broadcast events, presence, persistence.',
-      fr: 'Système de notifications live via Laravel Reverb côté backend et Angular côté frontend — broadcast events, présence, persistence.',
+      en: 'Live notifications system using Laravel Reverb on the backend and Angular on the frontend: broadcast events, presence, persistence.',
+      fr: 'Système de notifications live via Laravel Reverb côté backend et Angular côté frontend : broadcast events, présence, persistence.',
     },
     highlights: {
       en: [
@@ -161,7 +156,6 @@ export const projects: Project[] = [
       ],
     },
     tech: ['Laravel Reverb', 'Angular', 'WebSockets', 'MySQL'],
-    accent: 'cyan',
   },
   {
     id: '06',
@@ -169,7 +163,7 @@ export const projects: Project[] = [
       en: 'Geolocation-based attendance system',
       fr: 'Pointage avec géolocalisation',
     },
-    category: { en: 'Business · Geo', fr: 'Métier · Géo' },
+    category: { en: 'Geolocation', fr: 'Géolocalisation' },
     year: '2024',
     status: 'shipped',
     description: {
@@ -191,7 +185,6 @@ export const projects: Project[] = [
       ],
     },
     tech: ['Laravel', 'Vue.js', 'Geolocation API'],
-    accent: 'amber',
   },
   {
     id: '07',
@@ -221,7 +214,6 @@ export const projects: Project[] = [
       ],
     },
     tech: ['Laravel', 'Vue.js', 'MySQL'],
-    accent: 'violet',
   },
   {
     id: '08',
@@ -229,7 +221,7 @@ export const projects: Project[] = [
       en: 'Moodle plugins & IIS deployment',
       fr: 'Plugins Moodle & déploiement IIS',
     },
-    category: { en: 'DevOps · Plugins', fr: 'DevOps · Plugins' },
+    category: { en: 'DevOps', fr: 'DevOps' },
     year: '2024',
     status: 'maintained',
     description: {
@@ -251,6 +243,5 @@ export const projects: Project[] = [
       ],
     },
     tech: ['Moodle', 'PHP', 'IIS', 'wkhtmltopdf'],
-    accent: 'cyan',
   },
 ]

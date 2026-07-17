@@ -1,17 +1,16 @@
+// Page backdrop: one warm ember wash off the top edge, nothing else.
+// Fixed and pointer-events-none so it never repaints on scroll.
 export default function GradientBg() {
   return (
     <div className="fixed inset-0 -z-50 overflow-hidden pointer-events-none">
       <div className="absolute inset-0 bg-bg-base" />
-      <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-brand-violet/20 blur-[120px] animate-pulse-glow" />
       <div
-        className="absolute top-1/2 -right-40 w-[500px] h-[500px] rounded-full bg-brand-cyan/15 blur-[120px] animate-pulse-glow"
-        style={{ animationDelay: '1.5s' }}
+        className="absolute inset-x-0 top-0 h-[70vh]"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(224, 93, 48, 0.10), transparent 70%)',
+        }}
       />
-      <div
-        className="absolute bottom-0 left-1/3 w-[400px] h-[400px] rounded-full bg-brand-amber/10 blur-[120px] animate-pulse-glow"
-        style={{ animationDelay: '3s' }}
-      />
-      <div className="absolute inset-0 grid-bg opacity-40" />
     </div>
   )
 }
