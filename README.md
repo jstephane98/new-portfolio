@@ -1,22 +1,24 @@
-# My Portfolio
+# Portfolio de Joël Kamo
 
-A modern web portfolio built with React, TypeScript and Vite.
+Une rue de Yaoundé que l'on parcourt en taxi. Chaque boutique est un projet, et la journée avance avec la page.
 
-## 🚀 Features
+React, TypeScript et Vite. Tous les dessins sont du SVG écrit en code, sans bibliothèque d'animation.
 
-- Fast and optimized performance with Vite
-- Type-safe development using TypeScript
-- Modern React practices with hooks and functional components
-- Responsive design for all devices
-- Component-driven architecture
-- ESLint and Prettier for code quality
+```sh
+bun install
+bun run dev
+bun run build
+```
 
-## 🛠️ Tech Stack
+## Où modifier quoi
 
-- React 18
-- TypeScript
-- Vite
-- ESLint
-- Prettier
+| Fichier | Contenu |
+|---|---|
+| `src/data/projects.ts` | Les projets : textes FR et EN, images, liens, couleurs, enseigne |
+| `src/data/content.ts` | Coordonnées, parcours, savoir-faire, textes de l'interface |
+| `src/street/shops.tsx` | Le dessin de chaque boutique |
+| `src/street/Street.tsx` | Le trajet : défilement, heure du jour, taxi |
+| `public/cv/` | Le CV à télécharger |
+| `public/projets/` | Les captures des projets |
 
-Built with ❤️ using React + TypeScript + Vite
+Pour ajouter un projet : une entrée dans `projects.ts`, puis une boutique du même `id` dans `shops.tsx`.

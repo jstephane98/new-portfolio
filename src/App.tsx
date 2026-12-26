@@ -1,26 +1,23 @@
+import { useCallback, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
-import Navigation from './components/Navigation'
-import Footer from './components/Footer'
-import GradientBg from './components/three/GradientBg'
-import Hero from './components/sections/Hero'
-import About from './components/sections/About'
-import Projects from './components/sections/Projects'
-import Resume from './components/sections/Resume'
-import Contact from './components/sections/Contact'
+import { Contact, Header, Logbook, Register, Services } from './components/Sections'
+import { Shop } from './components/Shop'
+import { Street } from './street/Street'
 
 export default function App() {
+  const [shop, setShop] = useState<number | null>(null)
+  const close = useCallback(() => setShop(null), [])
   return (
     <>
-      <GradientBg />
-      <Navigation />
-      <main className="relative">
-        <Hero />
-        <About />
-        <Projects />
-        <Resume />
+      <Header />
+      <main>
+        <Street onOpen={setShop} paused={shop !== null} />
+        <Register onOpen={setShop} />
+        <Services />
+        <Logbook />
         <Contact />
       </main>
-      <Footer />
+      <Shop index={shop} onClose={close} onNext={setShop} />
       <Analytics />
     </>
   )
